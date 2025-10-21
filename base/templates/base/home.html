@@ -1,0 +1,82 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<!-- styles rapides pour la sidebar (optionnel, tu peux les mettre dans style.css) -->
+<style>
+  .layout { display:flex; align-items:flex-start; }
+  .sidebar {
+    width:220px;
+    background:#0f0f3d;
+    color:#fff;
+    padding:20px;
+    box-sizing:border-box;
+    min-height:100vh; /* sidebar prend toute la hauteur de l'écran */
+  }
+  .sidebar h3 { margin:0 0 12px 0; font-size:18px; }
+  .sidebar a {
+    display:block;
+    text-decoration:none;
+    color:#fff;
+    font-weight:700;
+    margin-bottom:12px;
+    padding:10px 12px;
+    border-radius:6px;
+    transition:background.18s;
+  }
+  .sidebar a:hover { background:#4a148c; }
+
+  .main {
+    flex:1;
+    padding:20px;
+    box-sizing:border-box;
+  }
+
+  /* adapte la largeur de la zone "rooms" à ce que tu veux */
+  .rooms-container {
+    max-width:900px; /* augmente si tu veux plus large */
+    margin:20px 0;   /* ne met pas "auto" ici: ça centre et peut pousser vers le bas */
+    padding:20px;
+    background:#f9f9f9;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+  }
+</style>
+
+<div class="layout">
+
+  <!-- Sidebar (topics) -->
+  <aside class="sidebar">
+    <h3>Topics</h3>
+    {% for topic in topics %}
+      <a href="{% url 'home' % ?q={{topic.name}} }">{{ topic.name }}</a>
+    {% endfor %}
+  </aside>
+
+
+
+  <!-- Contenu principal (rooms) -->
+
+  <div class="main">
+    <div class="rooms-container">
+      <div style="margin-bottom:20px;">
+        <a href="create-room/" style="background:#4a148c; color:white; padding:8px 14px; border-radius:6px; text-decoration:none;">+ Create Room</a>
+      </div>
+
+      {% for rooms in rooms %}
+        <div style="background:white; padding:15px; border-radius:8px; margin-bottom:15px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+          <span style="font-size:14px; color:#555;">@{{ rooms.host }}</span>
+          <h4 style="margin:8px 0;">
+            <a href="room/{{ rooms.id }}" style="color:#4a148c; text-decoration:none;">{{ rooms.name }}</a>
+          </h4>
+          <small style="color:#888;">{{ rooms.topic.name }}</small>
+          <a href="update-room/{{ rooms.id }}" style="float:right; background:#e0e0e0; color:#333; padding:5px 10px; border-radius:4px; text-decoration:none; font-size:12px;">Edit</a>
+          <a href="delete-room/{{ rooms.id }}" style="float:right; background:#e0e0e0; color:#333; padding:5px 10px; border-radius:4px; text-decoration:none; font-size:12px;">Delete</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

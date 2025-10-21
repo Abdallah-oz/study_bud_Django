@@ -1,0 +1,9 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>Are you sure you want to delete? {{obj}}</h1>
+<form method="POST">
+  {% csrf_token %}
+    <button type="submit" style="background:#d32f2f; color:white; padding:8px 14px; border-radius:6px; border:none; cursor:pointer;">Delete</button>
+    <a href="{% url 'home' %}" style="background:#e0e0e0; color:#333; padding:8px 14px; border-radius:6px; text-decoration:none; margin-left:10px;">Cancel</a>
+</form>
+{% endblock %}
